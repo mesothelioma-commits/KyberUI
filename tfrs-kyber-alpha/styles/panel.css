@@ -1,0 +1,239 @@
+.tfrs-kyber-panel .tfrs-form {padding: 12px 16px; overflow-y: auto; max-height: 75vh;}
+.tfrs-kyber-panel .tfrs-head h2 {margin:0 0 5px;}
+.tfrs-kyber-panel .tfrs-head p {opacity:.7; margin:0 0 12px;}
+.tfrs-kyber-panel .tfrs-section {border:1px solid var(--color-border-light-2,#888);border-radius:6px;padding:12px;margin-bottom:12px;}
+.tfrs-kyber-panel .form-group {display:flex;align-items:center;justify-content:space-between;gap:14px;margin:9px 0;}
+.tfrs-kyber-panel .form-group label {flex:1;}
+.tfrs-kyber-panel .form-group select,.tfrs-kyber-panel .form-group input[type=number] {width:45%;}
+.tfrs-kyber-panel .tfrs-summary {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+.tfrs-kyber-panel .tfrs-summary span {border:1px solid #777;border-radius:5px;padding:5px 8px;}
+.tfrs-kyber-panel .tfrs-warning {border-left:3px solid #b97928;padding:9px;background:rgba(180,110,30,.08);}
+.tfrs-kyber-panel .tfrs-buttons {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+.tfrs-kyber-panel .tfrs-buttons button {flex:1 1 170px;}
+.tfrs-kyber-panel .tfrs-footer {opacity:.7;font-size:.85em;}
+
+/* Direct action in Foundry V14 Game Settings sidebar */
+#tfrs-kyber-sidebar-shortcut {display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin:.55rem 0;padding:.55rem .7rem;cursor:pointer;}
+
+.tfrs-kyber-panel .tfrs-review {border-top:1px solid #777;padding-top:10px;margin-top:12px;}
+.tfrs-kyber-panel .tfrs-review select {width:100%;margin:.5rem 0;}
+.tfrs-kyber-panel .tfrs-review button {margin:.25rem 0;}
+.tfrs-character-force {border:1px solid var(--color-border-light-primary,#777);margin:.45rem;padding:.6rem;background:var(--color-bg-option,#202027);border-radius:6px;font-size:.9em}
+.tfrs-character-force h3,.tfrs-character-force h4 {margin:.2rem 0}.tfrs-character-force p{margin:.3rem 0}
+.tfrs-resource-row,.tfrs-sheet-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.tfrs-sheet-actions button{width:auto;padding:.3rem .6rem}
+/* RC3: sheet-safe launcher; never inject an extra element into PF2e tab layout. */
+.window-header .tfrs-sheet-launcher {
+  flex: 0 0 auto; width: auto; min-width: 5.2rem; height: 1.7rem;
+  margin: 0 .35rem; padding: 0 .45rem; font-size: .78rem;
+  line-height: 1.4; white-space: nowrap; cursor: pointer;
+}
+.tfrs-force-dialog { padding: .35rem .65rem; line-height: 1.4; }
+.tfrs-force-dialog h3 { margin: .65rem 0 .3rem; }
+.tfrs-force-dialog p { margin: .4rem 0; }
+.tfrs-force-dialog button { width: auto; min-height: 2rem; padding: .25rem .65rem; }
+.tfrs-dialog-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* RC5: independent GM administration dialog; never position across PF2e sheet tabs */
+/* RC56: grid layout and own scrolling only in the standalone Force setup window; in the panel the tab form scrolls like every other tab. */
+.window-content > .tfrs-blueprint-editor{display:grid;gap:9px;max-height:70vh;overflow:auto;padding:8px}
+.tfrs-blueprint-editor .tfrs-fp-stage-list{display:grid;gap:5px}
+.tfrs-blueprint-editor .tfrs-fp-stage-list label{display:flex;align-items:center;gap:8px}
+.tfrs-blueprint-editor input[type=number]{max-width:70px;min-width:50px}
+.tfrs-blueprint-editor .tfrs-slot-list{display:grid;gap:8px}
+.tfrs-blueprint-editor .tfrs-slot-row{display:flex;flex-wrap:wrap;gap:7px;padding:8px;border:1px solid var(--color-border-light-primary,#888);border-radius:5px;align-items:center}
+.tfrs-blueprint-editor .tfrs-slot-row strong{flex-basis:100%}
+.tfrs-blueprint-editor .tfrs-slot-row small{flex-basis:100%;overflow-wrap:anywhere}
+.tfrs-spellcasting-feats{margin:12px 0;padding:10px;border:1px solid var(--color-border-light-primary,#888);border-radius:5px;position:relative;z-index:auto}
+.tfrs-spellcasting-feats ul{margin:0;padding-left:20px}
+
+.tfrs-force-counter{display:inline-flex;align-items:center;white-space:nowrap;padding:0 8px;font-size:12px;font-weight:600;pointer-events:none;user-select:none}
+
+/* RC11: inline action scoped to the native Force spellcasting entry header. */
+.tfrs-force-refocus {display:inline-flex;align-items:center;float:right;width:auto!important;min-width:unset!important;margin:0 .5rem!important;padding:.15rem .45rem!important;font-size:.78rem;position:relative;z-index:1;}
+.tfrs-force-refocus:disabled {opacity:.45;cursor:not-allowed;}
+
+/* RC12: one compact native-entry action; not a sheet-wide overlay. */
+.tfrs-force-refocus {float:none!important;display:inline-flex!important;vertical-align:middle!important;flex:0 0 auto!important;max-width:max-content!important;min-height:1.4rem!important;width:auto!important;margin:0 .35rem!important;padding:.1rem .5rem!important;}
+
+/* RC13: compact native spellcasting entry action, never an overlay. */
+.tfrs-force-refocus {position:static!important;float:none!important;display:inline-flex!important;align-items:center!important;width:auto!important;max-width:max-content!important;min-height:1.4rem!important;margin:.2rem .45rem!important;padding:.12rem .55rem!important;z-index:1;}
+
+/* RC14: stable header fallback. Foundry header is independent of PF2e tab DOM. */
+.window-header .tfrs-header-refocus{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:1.65rem!important;line-height:1!important;font-size:.75rem!important;margin:0 .25rem!important;padding:.15rem .45rem!important;white-space:nowrap!important;cursor:pointer!important}
+.window-header .tfrs-header-refocus:disabled{opacity:.45;cursor:not-allowed!important}
+
+
+/* RC27: research evidence belongs to the form's own scroll flow, never a sibling overlay. */
+.tfrs-kyber-panel .tfrs-form {box-sizing:border-box; min-height:0; overflow-y:auto; overflow-x:hidden;}
+
+/* Kyber UI RC29: task-scope and advanced troubleshooting presentation. */
+.tfrs-kyber-panel .tfrs-advanced{display:block;border:1px solid var(--color-border-light-2,#888);border-radius:6px;padding:10px;margin:0 0 12px}
+.tfrs-kyber-panel .tfrs-advanced > summary{cursor:pointer;font-weight:600;padding:5px;}
+.tfrs-kyber-panel .tfrs-bulk-preview,.tfrs-kyber-panel .tfrs-bulk-result{border:1px solid var(--color-border-light-primary,#888);border-radius:6px;padding:10px;margin:10px 0}
+.tfrs-kyber-panel .tfrs-bulk-preview details{padding:5px 0;border-bottom:1px solid var(--color-border-light-2,#777);}
+.tfrs-kyber-panel .tfrs-bulk-preview code{display:block;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.tfrs-kyber-panel .tfrs-bulk-preview summary{cursor:pointer}
+
+/* RC32: player-facing quick actions are inside the PF2e Actions tab, not the window header. */
+.kyber-sheet-actions {display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;padding:.5rem .7rem;
+ border:1px solid var(--color-border-light-2,#777);border-radius:6px;margin:.4rem 0 .7rem; }
+.kyber-sheet-actions button {flex:0 1 auto;width:auto;min-width:0;padding:.25rem .7rem;white-space:normal;}
+.kyber-player-actions .kyber-action-row {display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;
+ border-bottom:1px solid var(--color-border-light-2,#777);padding:.5rem 0;}
+.kyber-player-actions .kyber-action-row span {flex:1 1 160px;}
+.kyber-player-actions .kyber-action-row button {width:auto;flex:0 1 auto;white-space:normal;}
+.kyber-hud-action.control-icon {display:flex!important;align-items:center;justify-content:center;
+ min-height:2rem;max-width:7rem;padding:.3rem .5rem;white-space:normal;font-size:.72rem;
+ cursor:pointer;pointer-events:auto;}
+
+/* RC36: per-weapon buttons use the actual native PF2e auxiliary class/markup.
+   No custom height, width, typography or borders override Draw/Sheathe/Drop. */
+.kyber-native-auxiliary-actions {display:flex;align-items:center;flex-wrap:wrap;}
+/* A compact icon in Foundry's native Token HUD rail, rather than a text block. */
+.kyber-hud-action.control-icon {display:flex!important;align-items:center;justify-content:center;
+ width:2.5rem;height:2.5rem;max-width:2.5rem;min-height:2rem;padding:.4rem;cursor:pointer;}
+.kyber-hud-rail {position:absolute;right:-2.75rem;top:45%;display:flex;flex-direction:column;}
+
+/* RC34: preserve visible Force Points without crowding native sheet Close. */
+.window-header .kyber-compact-force-counter {
+  display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;
+  min-width:0;max-width:4.75rem;height:1.45rem;margin:0 .25rem;
+  padding:.08rem .36rem;border:1px solid currentColor;border-radius:3px;
+  font-size:.7rem;font-weight:600;line-height:1;white-space:nowrap;pointer-events:none;
+}
+/* RC36: inherit native PF2e .use-action styling. */
+.kyber-strike-action:focus-visible {outline:2px solid currentColor;outline-offset:1px;}
+/* Optional PF2e HUD integration inherits its native .variant.auxiliary style. */
+.pf2e-hud-element .kyber-pf2e-hud-blade {cursor:pointer !important;}
+.pf2e-hud-element .kyber-pf2e-hud-blade:focus-visible {outline:2px solid currentColor;}
+.kyber-refocus-inline {display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;
+  border-top:1px solid var(--color-border-light-primary,#888);margin:.5rem 0 0;padding:.45rem .2rem;}
+.kyber-refocus-inline button {width:auto!important;min-width:0!important;
+  font-size:.76rem;line-height:1.3;padding:.2rem .5rem;}
+
+/* RC37: optional PF2e HUD Spells sidebar; does not touch native class Focus. */
+.pf2e-hud-element .kyber-pf2e-hud-force {display:flex;align-items:center;justify-content:space-between;gap:.28rem;flex-wrap:wrap;}
+.pf2e-hud-element .kyber-hud-force-controls {display:inline-flex;align-items:center;gap:.3rem;flex-wrap:wrap;}
+.pf2e-hud-element .kyber-hud-fp-value {font-size:.78rem;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.pf2e-hud-element .kyber-hud-refocus-button {width:auto;min-width:0;min-height:0;line-height:1.15;font-size:.73rem;padding:.12rem .3rem;white-space:nowrap;cursor:pointer;background:transparent;border:1px solid currentColor;border-radius:3px;color:inherit;}
+.pf2e-hud-element .kyber-hud-refocus-button:disabled {opacity:.5;cursor:default;}
+.pf2e-hud-element .kyber-hud-refocus-button:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
+
+/* RC41: isolated compact Conduit controls; never touch PF2e header, tabs or runes. */
+.kyber-conduit-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  padding: .3rem .5rem;
+  margin: .25rem .4rem .45rem;
+  border: 1px solid var(--color-border-light-primary, #7775);
+  border-radius: .35rem;
+  max-width: calc(100% - .8rem);
+  min-width: 0;
+  box-sizing: border-box;
+}
+.kyber-conduit-tools .kyber-conduit-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 1.65rem;
+  margin: 0;
+  padding: .2rem .55rem;
+  flex: 0 1 auto;
+  white-space: normal;
+  font-size: .78rem;
+  line-height: 1.2;
+}
+.kyber-pf2e-hud-conduit {
+  display: inline-flex;
+  justify-content: center;
+  padding: .2rem .45rem;
+  font-size: .77rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* RC43: actual interactive HUD targets (including any nested text/icon) show a pointer,
+   even when the PF2e HUD theme overrides its .variant auxiliary defaults. */
+.pf2e-hud-element .item.attack [data-kyber-hud-conduit][role="button"],
+.pf2e-hud-element .item.attack [data-kyber-hud-conduit][role="button"] * {pointer-events:auto; cursor:pointer !important;}
+.kyber-pf2e-hud-conduit[role="button"] {pointer-events:auto;cursor:pointer !important;}
+.kyber-pf2e-hud-conduit[role="button"]:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
+
+.kyber-name-row { display:grid; grid-template-columns: minmax(7rem,1fr) minmax(9rem,1.5fr); align-items:center; gap:.5rem; }
+.kyber-native-name { display:none !important; }
+.kyber-displayed-name { width:auto; height:auto; text-align:start; font:inherit; }
+
+/* RC53: tabbed KyberUI window (ApplicationV2). */
+.tfrs-kyber-panel .kyber-panel {display:flex;flex-direction:column;min-height:0;}
+.tfrs-kyber-panel .kyber-panel > .tfrs-head {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px 0;}
+.tfrs-kyber-panel .tfrs-character-pick {display:flex;align-items:center;gap:8px;}
+.tfrs-kyber-panel .tfrs-character-pick select {min-width:12rem;}
+.tfrs-kyber-panel .tfrs-tabs {display:flex;flex-wrap:wrap;gap:4px;padding:8px 16px;border-bottom:1px solid var(--color-border-light-2,#888);}
+.tfrs-kyber-panel .tfrs-tabs button {flex:0 0 auto;width:auto;padding:.3rem .75rem;border-radius:4px;}
+.tfrs-kyber-panel .tfrs-tabs button.active {font-weight:600;box-shadow:inset 0 -2px 0 var(--color-warm-1,#c9593f);}
+.tfrs-kyber-panel .tfrs-tab[hidden] {display:none !important;}
+.tfrs-kyber-panel .kyber-panel > .tfrs-tab > .tfrs-form {max-height:none;}
+.tfrs-kyber-panel .tfrs-footer {padding:6px 16px 10px;}
+.tfrs-kyber-panel .kyber-name-row {display:flex;align-items:center;gap:10px;margin:4px 0;}
+.tfrs-kyber-panel .kyber-name-row span {flex:0 0 40%;}
+.tfrs-kyber-panel .tfrs-choice-select {width:100%;min-height:300px;}
+.tfrs-scroll {max-height:420px;overflow:auto;}
+.tfrs-table {width:100%;border-collapse:collapse;}
+.tfrs-table th,.tfrs-table td {text-align:left;padding:3px 6px;border-bottom:1px solid var(--color-border-light-2,#888);vertical-align:top;}
+
+/* RC54/RC55: a KyberUI window never grows past the screen and the active tab
+   scrolls inside it. RC55 makes the whole chain explicit instead of relying on
+   Foundry's own window layout: the window is a flex column, its body fills it,
+   and the open tab is the only scroller. The tab also has its own screen-based
+   cap, so it scrolls even if the window is taller than the browser. */
+.tfrs-kyber-panel.application {display:flex;flex-direction:column;max-height:calc(100vh - 1rem);}
+.tfrs-kyber-panel.application > .window-header {flex:0 0 auto;}
+.tfrs-kyber-panel .window-content {display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden auto;}
+.tfrs-kyber-panel .window-content > .tfrs-form {flex:1 1 auto;min-height:0;}
+.tfrs-kyber-panel .kyber-panel {flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+.tfrs-kyber-panel .kyber-panel > .tfrs-head,.tfrs-kyber-panel .kyber-panel > .tfrs-tabs,.tfrs-kyber-panel .kyber-panel > .tfrs-footer {flex:0 0 auto;}
+.tfrs-kyber-panel .kyber-panel > .tfrs-tab {flex:1 1 auto;min-height:0;max-height:calc(100vh - 12rem);overflow-y:auto;overflow-x:hidden;}
+.tfrs-kyber-panel .kyber-panel > .tfrs-tab .tfrs-form {max-height:none;overflow:visible;}
+.tfrs-kyber-panel .hint {opacity:.8;font-size:.9em;margin:.2rem 0 .6rem;}
+
+/* RC55: world skill names (for example Religion/Force Traditions) can be longer
+   than PF2e's. Let the name wrap inside its row instead of pushing the row past
+   the sheet edge, and keep PF2e's rank badge (Untrained, Trained...) full width. */
+.tab.proficiencies ul.proficiencies-list > li[data-statistic] {min-width:0;}
+.tab.proficiencies ul.proficiencies-list > li[data-statistic] > .name {min-width:0;overflow-wrap:anywhere;}
+.tab.proficiencies ul.proficiencies-list > li[data-statistic] > select.pf-rank {flex:0 0 auto;}
+
+/* RC55: ancestry icon chooser on the Names tab. */
+.tfrs-kyber-panel .kyber-icon-row {display:flex;align-items:center;gap:8px;margin:4px 0 10px;}
+.tfrs-kyber-panel .kyber-icon-row img {width:48px;height:48px;flex:0 0 48px;object-fit:cover;border:1px solid var(--color-border-light-2,#888);border-radius:4px;}
+.tfrs-kyber-panel .kyber-icon-row input[type=text] {flex:1 1 auto;min-width:0;}
+.tfrs-kyber-panel .kyber-icon-row button {flex:0 0 auto;width:auto;}
+
+/* RC56: per-character species name pencil (GM) and Star Wars ancestry descriptions. */
+.detail.ancestry h3 .kyber-species-edit {margin-left:.35rem;font-size:.75em;opacity:.65;cursor:pointer;}
+.detail.ancestry h3 .kyber-species-edit:hover,.detail.ancestry h3 .kyber-species-edit:focus-visible {opacity:1;}
+section.main.kyber-sw-description > .editor {display:none;}
+section.main > .kyber-native-toggle {margin:.5rem 0;}
+section.main > .kyber-native-toggle > summary {cursor:pointer;opacity:.8;}
+section.main > .kyber-native-toggle:not([open]) ~ .editor {display:none;}
+.tfrs-kyber-panel .kyber-description-editor {display:block;width:100%;min-height:10rem;box-sizing:border-box;}
+
+/* RC57: item renames on the Names tab. */
+.tfrs-kyber-panel .kyber-rename-list {display:grid;gap:4px;margin:.4rem 0;}
+.tfrs-kyber-panel .kyber-rename-row {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center;}
+.tfrs-kyber-panel .kyber-rename-from {min-width:0;overflow-wrap:anywhere;}
+.tfrs-kyber-panel .kyber-rename-from small {opacity:.7;}
+
+/* RC58: Attunement (GM catalog and player window). */
+.tfrs-kyber-panel .kyber-attune-list {display:grid;gap:6px;margin:.4rem 0;}
+.tfrs-kyber-panel .kyber-attune-row {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) 4.5rem 4.5rem 6rem auto;gap:6px;align-items:end;}
+.tfrs-kyber-panel .kyber-attune-row label {display:flex;flex-direction:column;font-size:.85em;min-width:0;}
+.tfrs-kyber-panel .kyber-attune-row input {width:100%;box-sizing:border-box;}
+.tfrs-kyber-panel .kyber-attune-source {min-width:0;overflow-wrap:anywhere;display:flex;gap:4px;align-items:center;}
+.tfrs-kyber-panel .kyber-attunement tr.kyber-owned {opacity:.65;}
+.tfrs-kyber-panel .kyber-attunement tr.kyber-locked td:nth-last-child(2) {opacity:.8;font-style:italic;}

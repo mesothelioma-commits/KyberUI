@@ -1,0 +1,51 @@
+{
+  "id": "tfrs-kyber-alpha",
+  "title": "KyberUI",
+  "description": "Star Wars-style Force powers, Kyber weapons and lightsaber lighting for Pathfinder 2e (Foundry V14).",
+  "version": "0.4.0-rc.61",
+  "authors": [
+    {
+      "name": "KyberUI"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "8.6.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "flags": {
+    "tfrs-kyber-alpha": {
+      "pf2e-homebrew": {
+        "weaponTraits": {
+          "kyber": "Kyber Weapon"
+        },
+        "damageTypes": {
+          "kyber-force": {
+            "label": "Force",
+            "category": "energy",
+            "icon": "fa-solid fa-burst"
+          }
+        }
+      }
+    }
+  },
+  "styles": [
+    "styles/panel.css"
+  ],
+  "url": "https://github.com/mesothelioma-commits/KyberUI",
+  "manifest": "https://github.com/mesothelioma-commits/KyberUI/releases/latest/download/module.json",
+  "download": "https://github.com/mesothelioma-commits/KyberUI/releases/download/v0.4.0-rc.61/module.zip"
+}

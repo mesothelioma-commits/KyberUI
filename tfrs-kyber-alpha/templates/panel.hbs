@@ -1,0 +1,84 @@
+<div class="kyber-panel" data-tfrs-panel-actor="{{selectedActorId}}">
+<header class="tfrs-head"><h2>KyberUI</h2>{{#if hasActor}}<label class="tfrs-character-pick">Character <select name="actorId">{{#each characters}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>{{/if}}</header>
+<nav class="tfrs-tabs" role="tablist" aria-label="KyberUI sections">{{#each tabs}}<button type="button" role="tab" data-tab="{{id}}" aria-selected="{{#if active}}true{{else}}false{{/if}}" class="{{#if active}}active{{/if}}">{{label}}</button>{{/each}}</nav>
+
+<form class="tfrs-form tfrs-tab" data-tab-panel="character" {{#unless tab.character}}hidden{{/unless}}>
+{{#if hasActor}}<section class="tfrs-section"><h3>{{actorName}}</h3>
+<div class="tfrs-summary"><span>Level {{level}}</span><span>{{rank}} (+{{proficiency}})</span><span>+{{die}} Force damage per hit</span></div>
+<p>Kyber proficiency uses the higher of simple or martial weapon proficiency, minimum Trained.</p>
+{{#if speciesName}}<p>Species: <strong>{{speciesName}}</strong></p>{{/if}}
+{{#if gm}}<div class="form-group"><label>Species name on this character's sheet</label><input name="speciesName" type="text" maxlength="80" value="{{speciesName}}" placeholder="World ancestry name"></div>
+<button type="button" data-action="species-save">Save species name</button>
+<p class="hint">Replaces the ancestry's Star Wars name on this character only, for example Fetchling → Zabrak. PF2e rules are unchanged and the display mode still applies. Leave empty to use the ancestry name.</p>{{/if}}
+{{#if gm}}<div class="form-group"><label>Kyber attack adjustment for this character</label><input name="personal" type="number" min="-10" max="10" step="1" value="{{personal}}"></div>
+<button type="button" data-action="review-character">Review and save adjustment</button>{{else}}<p>Your GM sets any attack adjustment.</p>{{/if}}</section>
+<section class="tfrs-section"><h3>Kyber weapons</h3>{{#if noWeapons}}<p>No Kyber weapons yet. Ask your GM to add or convert one.</p>{{else}}<ul>{{#each weapons}}<li>{{name}}</li>{{/each}}</ul>{{/if}}</section>
+{{else}}<section class="tfrs-section"><p>You don't own a character yet. Ask your GM to give you ownership of one.</p></section>{{/if}}
+</form>
+
+<form class="tfrs-form tfrs-tab" data-tab-panel="force" {{#unless tab.force}}hidden{{/unless}}>
+{{#if hasActor}}<section class="tfrs-section tfrs-enable-force"><h3>Force and Kyber options</h3>
+{{#if kyberEnabled}}<p><strong>On</strong> for {{actorName}}. Force casting attribute: {{force.attributeDisplay}}.</p>{{else}}<p><strong>Off</strong> for {{actorName}}. {{#unless gm}}Ask your GM to turn them on.{{/unless}}</p>{{/if}}
+{{#if gm}}<button type="button" data-action="enable-force-kyber">{{#if kyberEnabled}}Update Force and Kyber Options{{else}}Enable Force and Kyber Options{{/if}}</button>
+<p class="hint">One click adds Kyber Combat Training (when it is on in Global Kyber Settings), sets a Force casting attribute if none is set (the highest of INT, WIS and CHA), and adds the Force Powers from Force setup for this character's level. Clicking again only updates what is out of date.</p>{{/if}}</section>{{/if}}
+{{#if forceVisible}}<section class="tfrs-section"><h3>Force Points</h3>
+<div class="tfrs-summary"><span>FP <span data-tfrs-force-value>{{force.current}} / {{force.max}}</span></span><span>{{force.proficiencyLabel}} in the Force</span><span>Force attack +{{force.attackDisplay}} / DC {{force.dcDisplay}}</span><span>Highest cast rank {{force.spellRank}}</span></div>
+<p>Force Points are separate from Focus Points. Ranked powers cost 1 FP and heighten as far as their PF2e spell allows.</p>
+<div class="tfrs-buttons"><button type="button" data-action="force-spend">Spend 1 FP</button><button type="button" data-action="force-recover" title="Use after 10 uninterrupted minutes of Refocus">Refocus: restore 1 FP</button></div></section>
+{{{forceFeatureHtml}}}
+{{#if gm}}<section class="tfrs-section"><h3>Force casting attribute</h3><div class="form-group"><label>Force casting attribute</label><select name="forceAttribute"><option value="">Select</option>{{#each forceAttributes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></div>
+<button type="button" data-action="force-configure">{{forceSaveLabel}}</button></section>{{/if}}
+<section class="tfrs-section kyber-attune-summary"><h3>Attunement</h3>
+<p><strong>{{attune.balance}}</strong> Attunement Points (AP).{{#if attune.owned}} Acquired: {{attune.owned}}.{{/if}}</p>
+<div class="tfrs-buttons"><button type="button" data-action="attune-open" {{#unless kyberEnabled}}disabled{{/unless}}>Acquire Force Powers</button></div>
+<p class="hint">{{#if kyberEnabled}}{{#if attune.offered}}Spend AP on Force Powers. Purchases are instant; only the GM gives AP or undoes a purchase.{{else}}The GM hasn't added powers to acquire yet.{{/if}}{{else}}Force and Kyber options must be on first.{{/if}}</p></section>
+<section class="tfrs-section"><h3>Force Powers</h3>
+<ul>{{#each force.powers}}<li>{{name}} — {{spell}} (base rank {{rank}}) <button type="button" data-action="force-cast" data-power-id="{{id}}">Cast</button></li>{{/each}}</ul>
+<p>Extra Force training choices left: {{force.remainingChoices}} of {{force.freeSlots}}.</p>
+{{#if gm}}{{#if force.remainingChoices}}<div class="form-group"><select name="forcePowerChoice" aria-label="Additional Force Power"><option value="">Choose an additional power</option>{{#each force.choices}}<option value="{{id}}">{{name}} ({{spell}}; rank {{rank}})</option>{{/each}}</select><button type="button" data-action="force-learn">Grant power</button></div>{{/if}}
+<div class="tfrs-buttons"><button type="button" data-action="force-import-spells">Update this character's Force Powers</button></div>{{/if}}
+<div class="tfrs-buttons"><button type="button" data-action="force-check-readiness">Check which powers can be cast</button></div>
+{{#if forceReadiness}}<p><strong>Readiness:</strong> {{forceReadiness.ready}} ready, {{forceReadiness.blocked}} blocked. Nothing was cast and no FP was spent.</p>
+<ul>{{#each forceReadiness.powers}}<li>{{name}}: {{#if ready}}Ready{{else}}Blocked: {{#each errors}}{{this}}; {{/each}}{{/if}}</li>{{/each}}</ul>{{/if}}
+<p><strong>Skills</strong> {{#each skillAliases}}<span data-kyber-skill="{{slug}}">{{label}}</span>{{#unless @last}}, {{/unless}}{{/each}}</p></section>
+{{else}}{{#unless hasActor}}<section class="tfrs-section"><p>Select a character to see Force Points and powers.</p></section>{{/unless}}{{/if}}
+</form>
+
+<form class="tfrs-form tfrs-tab" data-tab-panel="weapons" {{#unless tab.weapons}}hidden{{/unless}}>
+<section class="tfrs-section"><h3>Blade lighting</h3>
+{{#if gm}}<button type="button" data-action="open-lighting">Manage Blade Lighting</button><p>Light distances, colors, tracking and cleanup. Opens on the selected token.</p>{{else}}
+{{#if hasActor}}<button type="button" data-action="open-lighting">Blade Colors</button>{{else}}<p>Own a character to choose blade colors.</p>{{/if}}{{/if}}
+<button type="button" data-action="open-actions">Kyber Actions</button><p>{{actionsHint}} for a placed token.</p></section>
+{{#if gm}}<section class="tfrs-section"><h3>Kyber Weapon Workshop</h3><p>Create, convert and assign PF2e-based Kyber weapons, with a preview before every change.</p><button type="button" data-action="kyber-open-workshop">Open Workshop</button>
+<button type="button" data-action="import">Add starter Kyber weapons to World Items</button></section>{{/if}}
+{{#if gm}}
+<section class="tfrs-section tfrs-global-kyber"><h3>Global Kyber Settings</h3>
+<p>These apply to every character with Force and Kyber options turned on (Force tab).</p>
+<div class="form-group"><label>Kyber combat training on</label><input type="checkbox" name="enabled" {{#if enabled}}checked{{/if}}></div>
+<p class="hint">Gives each enabled character a managed <em>Kyber Combat Training</em> feat: Kyber weapons use the character's best simple or martial weapon proficiency (minimum Trained), Kyber hits add Crystal Resonance Force damage that grows with level, and melee Kyber weapons gain Finesse. Turn it off to remove those rules from every character.</p>
+<div class="form-group"><label>Kyber attack bonus or penalty, all characters</label><input name="global" type="number" min="-10" max="10" step="1" value="{{global}}"></div>
+<p class="hint">A flat number added to every Kyber attack roll, from −10 to +10. 0 means no change. Each character can also have their own adjustment on the Character tab; the two are added together.</p>
+<div class="tfrs-buttons"><button type="button" data-action="review-world">Review changes</button><button type="button" data-action="review-sync">Check all characters</button></div>
+<p>Review changes shows the new settings and exactly what each character would gain or lose. You can then save the settings and update characters together, or save the settings only. Check all characters finds enabled characters that are out of date with the current settings.</p>
+{{#if bulkPreview}}<div role="status" class="tfrs-bulk-preview"><h4>Characters out of date — nothing has changed yet</h4>
+<p>Checked {{bulkPreview.checked}}: {{bulkPreview.changed}} need changes, {{bulkPreview.current}} up to date, {{bulkPreview.blocked}} blocked.</p>
+{{#each bulkPreview.entries}}<details><summary>{{actorName}} — {{#if blocked}}Blocked: {{blocked}}{{else}}{{#if changes.length}}{{changes.length}} change(s){{else}}Up to date{{/if}}{{/if}}</summary>
+{{#each changes}}<p><strong>{{summary}}</strong></p><details><summary>Exact before / after</summary><p>Before: <code>{{before}}</code></p><p>After: <code>{{after}}</code></p></details>{{/each}}
+</details>{{/each}}
+<button type="button" data-action="sync-apply" {{#unless bulkPreview.changed}}disabled{{/unless}} {{#if bulkPreview.blocked}}disabled{{/if}}>Update {{bulkPreview.changed}} character(s)</button></div>{{/if}}
+{{#if bulkResult}}<div class="tfrs-bulk-result" role="status"><h4>Character update results</h4>
+<p>Updated and verified: {{bulkResult.updated.length}}; already current: {{bulkResult.alreadyCurrent.length}}; failed or unverified: {{bulkResult.failed.length}}.</p>
+{{#if bulkResult.failed.length}}<ul>{{#each bulkResult.failed}}<li>{{name}} — {{reason}}</li>{{/each}}</ul><p>Some changes may have been written. Check those characters and review again before retrying. Nothing was rolled back automatically.</p>{{/if}}</div>{{/if}}
+</section>
+{{/if}}
+</form>
+
+{{#if gm}}
+<form class="tfrs-form tfrs-tab tfrs-blueprint-editor" data-tab-panel="forceSetup" {{#unless tab.forceSetup}}hidden{{/unless}}>{{{forceSetupHtml}}}</form>
+<form class="tfrs-form tfrs-tab kyber-attunement-editor" data-tab-panel="attunement" {{#unless tab.attunement}}hidden{{/unless}}>{{{attunementHtml}}}</form>
+<form class="tfrs-form tfrs-tab kyber-names-editor" data-tab-panel="names" {{#unless tab.names}}hidden{{/unless}}>{{{namesHtml}}}{{{itemNamesHtml}}}</form>
+
+{{{featurePanelsHtml}}}
+{{/if}}
+<footer class="tfrs-footer">KyberUI v{{moduleVersion}} · Crystal-only bypass of resistances and immunities is applied by hand.</footer>
+</div>
