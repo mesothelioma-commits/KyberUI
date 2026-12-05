@@ -66,7 +66,7 @@ export async function transactManagedForceCast(entry,spell,options,original){
  if(!actor||entry.getFlag?.(ID,'runtimeKey')!==ENTRY_KEY)return original();
  assertOwner(actor);
  const powerId=spell?.getFlag?.(ID,'powerId');
- if(!powerId)throw Error('Unmanaged spell in TFRS Force entry — casting blocked');
+ if(!powerId)throw Error('Unmanaged spell in the KyberUI Force entry — casting blocked');
  const state=getForceState(actor);
  // RC58: a spell bought with Attunement Points carries its own FP cost (set by the GM in the
  // Attunement catalog) and was level-checked at purchase. Catalog powers keep 1 FP per ranked cast.
@@ -83,7 +83,7 @@ export async function transactManagedForceCast(entry,spell,options,original){
  const validation=validateForceStatistic(entry,actor,state);
  if(!validation.ok){
   recordCast(actor,powerId,'blocked-statistic-mismatch',validation);
-  throw Error(`TFRS Force statistic mismatch at level ${validation.level} — expected +${validation.expected}/DC ${validation.expectedDC}, entry ${validation.entryCheck}/DC ${validation.entryDC}, derived ${validation.derivedCheck}. Re-synchronize character Force powers.`);
+  throw Error(`KyberUI Force statistic mismatch at level ${validation.level} — expected +${validation.expected}/DC ${validation.expectedDC}, entry ${validation.entryCheck}/DC ${validation.entryDC}, derived ${validation.derivedCheck}. Re-synchronize character Force powers.`);
  }
  const key=actor.uuid;
  if(transactionLocks.has(key))throw Error('Force cast already in progress');
@@ -124,7 +124,7 @@ function patchEntryPrototype(entry){
  patched.add(proto);return true;
 }
 // PF2e 8.x character-sheet [data-action="cast-spell"] is event-delegated.
-// Capture only TFRS-managed spell rows before PF2e's handler and run the same
+// Capture only KyberUI-managed spell rows before PF2e's handler and run the same
 // guarded entry transaction as the panel. Never intercept unrelated entries.
 export function registerForceSheetCastIntercept(){
  Hooks.on('renderActorSheet',(app,html)=>{
@@ -146,9 +146,9 @@ export function registerForceSheetCastIntercept(){
    if(entry?.getFlag?.(ID,'runtimeKey')!==ENTRY_KEY){recordCast(actor,powerId,'sheet-entry-not-managed');return;}
    event.preventDefault();event.stopImmediatePropagation();
    // A canceled/invalid cast is stopped before PF2e's sheet handler.
-   if(!actor.isOwner&&!game.user.isGM){ui.notifications.error('TFRS: Only the character owner can cast Force Powers');return}
+   if(!actor.isOwner&&!game.user.isGM){ui.notifications.error('KyberUI: Only the character owner can cast Force Powers');return}
    const configured=getForceState(actor), p=power(powerId);
-   if(p?.rank>0&&configured.current<1){ui.notifications.warn('TFRS: Insufficient Force Points');return}
+   if(p?.rank>0&&configured.current<1){ui.notifications.warn('KyberUI: Insufficient Force Points');return}
    const rawRank=Number(row.dataset.castRank);
    const rank=Number.isInteger(rawRank)&&rawRank>=1&&rawRank<=10?rawRank:undefined;
    const slotId=Number(row.dataset.slotId);
@@ -158,7 +158,7 @@ export function registerForceSheetCastIntercept(){
     patchEntryPrototype(entry);
     if(typeof entry.cast!=='function')throw Error('PF2e Force casting is unavailable');
     await entry.cast(spell,{rank,slotId:Number.isInteger(slotId)?slotId:undefined,message:true});
-   })().catch(err=>{ui.notifications.error(`TFRS Force cast: ${err.message}`);console.error('TFRS managed Force cast failed',err)});
+   })().catch(err=>{ui.notifications.error(`KyberUI Force cast: ${err.message}`);console.error('KyberUI managed Force cast failed',err)});
   },true);
  });
 }

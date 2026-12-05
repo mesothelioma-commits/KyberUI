@@ -7,6 +7,8 @@ import {storedItemSystem,storedKyberRules,kyberRulesEqual} from './kyber-managed
 
 const ID = 'tfrs-kyber-alpha';
 const TRAINING_SLUG = 'tfrs-kyber-combat-training';
+const TRAINING_NAME = 'Kyber Combat Training';
+const LEGACY_NAME = /^TFRS /;
 const clone = value => JSON.parse(JSON.stringify(value));
 const equal = kyberRulesEqual;
 const isKyber = item => item?.type === 'weapon' && (item.system?.traits?.value ?? []).includes('kyber');
@@ -26,7 +28,7 @@ export function snapshotKyberCharacter(actor) {
     attacks: actor.system?.proficiencies?.attacks ?? actor.system?.martial ?? null,
     personal: actor.getFlag?.(ID, 'attackAdjustment') ?? 0,
     feats: allItems.filter(training).map(item => ({
-      id: item.id, uuid: item.uuid, slug: item.system?.slug ?? null,
+      id: item.id, uuid: item.uuid, name: item.name ?? null, slug: item.system?.slug ?? null,
       managed: item.getFlag?.(ID, 'managed') === true,
       rules: storedKyberRules(item)
     })).sort((a,b) => a.id.localeCompare(b.id)),
@@ -58,6 +60,10 @@ export function planKyberBulkSync(actors, {enabled, globalAdjustment, makeRules}
     } else if (matched && !kyberRulesEqual(storedKyberRules(matched), desiredRules)) {
       changes.push({kind:'update-training', summary:'Update managed proficiency, Resonance and adjustment rules',
         before:JSON.stringify(storedKyberRules(matched)), after:JSON.stringify(desiredRules)});
+    }
+    if (matched && LEGACY_NAME.test(matched.name ?? '')) {
+      changes.push({kind:'rename-training', summary:`Rename managed training feat to ${TRAINING_NAME}`,
+        before:matched.name, after:TRAINING_NAME});
     }
     if (enabled) for (const weapon of before.weapons) {
       if (melee({system:weapon}) && !weapon.traits.includes('finesse')) {

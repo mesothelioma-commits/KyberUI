@@ -33,7 +33,9 @@ registerBladeLighting();
 registerConduitUI();
 export const ID='tfrs-kyber-alpha';
 const SLUG='tfrs-kyber-combat-training';
-const NAME='TFRS Kyber Combat Training';
+const NAME='Kyber Combat Training';
+// RC63: managed items created before RC63 carry the old campaign prefix; the GM's sync renames them.
+const LEGACY_NAME=/^TFRS /;
 const targets=[['longsword','Standard Lightsaber',true],['shortsword','Shoto Lightsaber',true],['greatsword','Heavy Lightsaber',true],['staff','Double-Bladed Lightsaber',true],['spear','Saber-Pike',true],['dagger','Lightdagger',true],['shortbow','Kyber Carbine',false]];
 import {diceAt} from './kyber-resonance.mjs';
 export {diceAt} from './kyber-resonance.mjs';
@@ -53,7 +55,7 @@ const adjustment=(a,world=Number(game.settings.get(ID,'globalAdjustment')),perso
 function rulesFor(a,worldAdjustment=Number(game.settings.get(ID,'globalAdjustment')),personal){
   const rank=proficiency(a),[diceNumber,dieSize]=diceAt(level(a));
   const rules=[];
-  if(rank!==null) rules.push({key:'MartialProficiency',slug:'tfrs-kyber',label:'TFRS Kyber proficiency',definition:['item:trait:kyber'],value:rank});
+  if(rank!==null) rules.push({key:'MartialProficiency',slug:'tfrs-kyber',label:'Kyber proficiency',definition:['item:trait:kyber'],value:rank});
   rules.push({key:'DamageDice',selector:'strike-damage',predicate:['item:trait:kyber'],hideIfDisabled:true,diceNumber,dieSize,damageType:'force',slug:'tfrs-kyber-resonance',label:'Kyber Crystal Resonance (Force)'});
   const value=adjustment(a,worldAdjustment,personal);
   if(value) rules.push({key:'FlatModifier',selector:'strike-attack-roll',predicate:['item:trait:kyber'],type:'untyped',value,label:'GM Kyber Attack Adjustment'});
@@ -69,7 +71,12 @@ export async function syncActor(a){
     const old=managed(a),enabled=game.settings.get(ID,'enabled');
     const rules=enabled?rulesFor(a):[];
     if(!old&&enabled)await a.createEmbeddedDocuments('Item',[{name:NAME,type:'feat',img:'icons/magic/symbols/rune-sigil-black-pink.webp',system:{slug:SLUG,category:'bonus',description:{value:'<p>Managed Kyber training. Uses the higher of simple and martial proficiency, minimum Trained. No legacy Martial/Caster tracks.</p>'},traits:{value:[],rarity:'common'},rules},flags:{[ID]:{managed:true}}}]);
-    else if(old&&!kyberRulesEqual(storedKyberRules(old),rules))await old.update({'system.rules':rules});
+    else if(old){
+      const patch={};
+      if(!kyberRulesEqual(storedKyberRules(old),rules))patch['system.rules']=rules;
+      if(LEGACY_NAME.test(old.name??''))patch.name=NAME;
+      if(Object.keys(patch).length)await old.update(patch);
+    }
     // Finesse only on melee Kyber, and never strip character-owned item properties.
     if(enabled)for(const w of a.items.filter(isKyber))if(melee(w)&&!(w.system.traits.value??[]).includes('finesse'))await w.update({'system.traits.value':[...w.system.traits.value,'finesse']});
   }finally{pending.delete(a.id)}
@@ -189,7 +196,7 @@ export async function createStarterWeapons(){
  const existing=new Set(game.items.contents.filter(i=>i.getFlag(ID,'starterKey')).map(i=>i.getFlag(ID,'starterKey')));
  const needed=targets.filter(([key])=>!existing.has(key));if(!needed.length)return{created:[],missing:[],skipped:targets.length};
  const packs=game.packs.filter(p=>p.metadata?.type==='Item'&&p.metadata?.id?.startsWith('pf2e.'));
- const found=new Map();for(const pack of packs){if(found.size===needed.length)break;try{const index=await pack.getIndex({fields:['system.slug']});for(const entry of index){const key=needed.find(([key])=>key===entry.system?.slug||key===entry.name?.toLowerCase())?.[0];if(key&&!found.has(key))found.set(key,{pack,id:entry._id})}}catch(e){console.warn('TFRS: could not read pack',pack.collection,e)}}
+ const found=new Map();for(const pack of packs){if(found.size===needed.length)break;try{const index=await pack.getIndex({fields:['system.slug']});for(const entry of index){const key=needed.find(([key])=>key===entry.system?.slug||key===entry.name?.toLowerCase())?.[0];if(key&&!found.has(key))found.set(key,{pack,id:entry._id})}}catch(e){console.warn('KyberUI: could not read pack',pack.collection,e)}}
  const created=[],missing=[];
  for(const [key,name,isMelee] of needed){const src=found.get(key);if(!src){missing.push(key);continue}const doc=await src.pack.getDocument(src.id);if(doc?.type!=='weapon'){missing.push(key);continue}const data=doc.toObject();delete data._id;delete data.folder;data.name=name;data.system.slug=`tfrs-${key}`;data.system.traits??={value:[]};data.system.traits.value=[...new Set([...(data.system.traits.value??[]),'kyber',...(isMelee?['finesse']:[])])];data.flags??={};data.flags[ID]={...(data.flags[ID]??{}),starterKey:key};created.push(data)}
  if(created.length)await Item.createDocuments(created);return {created:created.map(i=>i.name),missing,skipped:targets.length-needed.length};
@@ -223,6 +230,6 @@ Hooks.on('updateActor',(actor,change)=>{
  if(!getForceState(actor).attribute)return;
  forceReconcilePending.add(actor.id);
  void(async()=>{const state=getForceState(actor);await ensureForceStatistic(actor,state);await ensureForceEntry(actor,state);})()
- .catch(err=>console.warn('TFRS Force statistic reconciliation failed',err))
+ .catch(err=>console.warn('KyberUI Force statistic reconciliation failed',err))
  .finally(()=>forceReconcilePending.delete(actor.id));
 });

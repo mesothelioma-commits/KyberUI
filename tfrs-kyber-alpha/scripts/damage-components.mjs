@@ -1,4 +1,4 @@
-/* TFRS: conservative, pure roll evaluator. Never infer applied damage from rolled damage.
+/* KyberUI: conservative, pure roll evaluator. Never infer applied damage from rolled damage.
  * Handles additive PF2e-labeled damage formulae (including double-damage criticals).
  * A numerical breakdown is published only if every term is parsed and its sum exactly
  * matches the reported total; unsupported forms return null, never a guess.

@@ -147,7 +147,7 @@ export async function executeRefocus(actor,button){
   else if(result.status==='full')ui.notifications.warn('Force Points are already full');
   refreshForceDisplays(actor);
   return result;
- }catch(error){ui.notifications.error(`TFRS Refocus: ${error.message}`);return {status:'error',message:error.message}}
+ }catch(error){ui.notifications.error(`KyberUI Refocus: ${error.message}`);return {status:'error',message:error.message}}
  finally{recoveryPending.delete(actor.id);refreshForceDisplays(actor)}
 }
 export function attachForceRefocus(root,actor){

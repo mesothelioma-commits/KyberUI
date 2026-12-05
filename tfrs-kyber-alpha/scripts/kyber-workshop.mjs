@@ -25,7 +25,7 @@ export async function listWeaponSources(query=''){
  const results=[];
  for(const w of game.items.contents.filter(x=>x.type==='weapon'))if(!q||w.name.toLowerCase().includes(q))results.push({uuid:w.uuid,name:w.name,where:'World Items'});
  for(const pack of game.packs.filter(x=>x.metadata?.type==='Item'&&x.metadata?.id?.startsWith('pf2e.'))){
-  try{const index=await pack.getIndex({fields:['type']});for(const row of index){if(row.type!=='weapon'||(q&&!row.name.toLowerCase().includes(q)))continue;results.push({uuid:`Compendium.${pack.collection}.${row._id}`,name:row.name,where:pack.title??pack.collection});if(results.length>=120)return results}}catch(e){console.warn('TFRS Kyber Workshop: unreadable pack',pack.collection,e)}
+  try{const index=await pack.getIndex({fields:['type']});for(const row of index){if(row.type!=='weapon'||(q&&!row.name.toLowerCase().includes(q)))continue;results.push({uuid:`Compendium.${pack.collection}.${row._id}`,name:row.name,where:pack.title??pack.collection});if(results.length>=120)return results}}catch(e){console.warn('KyberUI Workshop: unreadable pack',pack.collection,e)}
  }
  return results.slice(0,120);
 }

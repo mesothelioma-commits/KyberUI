@@ -36,7 +36,7 @@ Everything KyberUI saves, who can change it, and what happens if you roll back t
 
 | Flag | Meaning |
 |---|---|
-| `managed` | The managed **TFRS Kyber Combat Training** feat. |
+| `managed` | The managed **Kyber Combat Training** feat (older versions used a campaign-specific name; the GM's sync renames it). |
 | `runtimeKey` | Managed Force items: the Force Powers spellcasting entry (`universal-force-entry`), the Force statistic feat, individual powers (`force-power:<id>`). |
 | `managedSlot`, `powerId`, `sourceUuid`, `blueprintType`, `cost` | Which Force setup slot an item fills, its PF2e source and its FP cost. |
 | `workshopManaged`, `workshopSource`, `editHistory` | Kyber Weapon Workshop conversions and undo history. |

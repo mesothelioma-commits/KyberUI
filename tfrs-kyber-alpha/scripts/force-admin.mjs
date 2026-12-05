@@ -39,7 +39,7 @@ export async function getCompendiumChoices(type){
    if(type==='spell'?item.type!=='spell':item.type!=='feat')continue;
    if(type!=='spell'&&type!=='other'&&item.system?.category!==type)continue;
    result.push({uuid:`Compendium.${pack.collection}.${item._id}`,name:item.name,type:item.type,category:item.system?.category??'',pack:pack.title??pack.collection});
-  }}catch(error){console.warn('TFRS pack lookup skipped',pack.collection,error)}
+  }}catch(error){console.warn('KyberUI pack lookup skipped',pack.collection,error)}
  }
  return result.sort((a,b)=>a.name.localeCompare(b.name));
 }
@@ -105,7 +105,7 @@ async function synchronizeActorOnce(actor){
   if(s.type==='spell'&&!entry){rows.push({slot:s.label,id:s.id,status:'unresolved',detail:'Native Force Powers entry unavailable'});continue;}
   const matches=all.filter(i=>i.type===p.doc.type&&i.getFlag(ID,'sourceUuid')===p.uuid&&(i.getFlag(ID,'managedSlot')===s.id||i.getFlag(ID,'powerId')===s.id));
   let keeper=matches[0];
-  // Replace legacy TFRS-only spell/feat items for this slot, never any unrelated feat.
+  // Replace legacy KyberUI-only spell/feat items for this slot, never any unrelated feat.
   const excess=all.filter(i=>i.id!==keeper?.id);
   if(!keeper){
    const data=p.doc.toObject();delete data._id;delete data.folder;

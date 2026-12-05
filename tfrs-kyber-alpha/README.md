@@ -16,6 +16,30 @@ Internal module ID `tfrs-kyber-alpha`. Requires Foundry 14 and PF2e 8.6.0 or lat
 - **Star Wars names**: display names for ancestries, languages and skills; ancestry icons and descriptions; a per-character species name.
 - **Item names**: rename any item (for example Healing Potion → Bacta Shot) across the world, keeping its PF2e rules.
 
+## Screenshots
+
+<p align="center">
+<img src="https://github.com/mesothelioma-commits/KyberUI/raw/main/docs/images/settings-force.png" alt="KyberUI Force tab: Force and Kyber options, Force Points, Attunement and Force Powers" width="49%">
+<img src="https://github.com/mesothelioma-commits/KyberUI/raw/main/docs/images/workshop.png" alt="Kyber Weapon Workshop with change and conversion previews" width="49%">
+</p>
+<p align="center"><em>Left: the Force tab, with one-click Force and Kyber options, Force Points and the character's Force Powers. Right: the Kyber Weapon Workshop, which previews every change before it's made.</em></p>
+
+<p align="center">
+<img src="https://github.com/mesothelioma-commits/KyberUI/raw/main/docs/images/sheet-names.png" alt="PF2e character sheet with Star Wars skill names and Kyber proficiency under Attacks" width="49%">
+<img src="https://github.com/mesothelioma-commits/KyberUI/raw/main/docs/images/sheet-force.png" alt="Force Powers spellcasting entry on the PF2e character sheet" width="49%">
+</p>
+<p align="center"><em>On the PF2e sheet: Star Wars skill names and Kyber proficiency (left), and Force Powers as a native spellcasting entry with its own DC (right).</em></p>
+
+<p align="center">
+<img src="https://github.com/mesothelioma-commits/KyberUI/raw/main/docs/images/settings-lighting.png" alt="Blade Lighting window and the Weapons and Lighting tab" width="100%">
+</p>
+<p align="center"><em>Blade lighting controls and the Weapons &amp; Lighting tab.</em></p>
+
+<p align="center">
+<img src="https://github.com/mesothelioma-commits/KyberUI/raw/main/docs/images/blade-lighting.png" alt="An ignited purple blade lighting the scene around its token" width="60%">
+</p>
+<p align="center"><em>An ignited blade lights the scene around its token and follows it as it moves.</em></p>
+
 ## Getting started
 
 Open **Game Settings → KyberUI** or the **KyberUI** button in the Settings sidebar. On the **Force** tab, the GM clicks **Enable Force and Kyber Options** for each character that should use KyberUI.

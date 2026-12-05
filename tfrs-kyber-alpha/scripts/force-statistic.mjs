@@ -1,4 +1,4 @@
-// One authoritative native PF2e statistic definition for TFRS Force casting.
+// One authoritative native PF2e statistic definition for KyberUI Force casting.
 // Uses PF2e SpecialStatistic + FlatModifier, NOT synthetic spellcasting proficiency.
 import {getForceState} from './force-state.mjs';
 const ID='tfrs-kyber-alpha';
@@ -6,6 +6,8 @@ export const STAT_KEY='tfrs-universal-force-statistic';
 export const ENTRY_KEY='universal-force-entry';
 export const STAT_SLUG='tfrs-universal-force';
 export const FORCE_ENTRY_NAME='Force Powers';
+export const FORCE_STAT_NAME='Universal Force Statistic';
+const LEGACY_NAME=/^TFRS /;
 export function forceStatisticRules(attribute,level,rank){
  if(!['int','wis','cha'].includes(attribute))throw Error('Force attribute must be INT, WIS, or CHA');
  return [
@@ -30,11 +32,15 @@ export async function ensureForceStatistic(actor,state=getForceState(actor)){
  const rules=forceStatisticRules(state.attribute,state.level,state.rank);
  const existing=actor.items.find(i=>i.getFlag?.(ID,'runtimeKey')===STAT_KEY);
  if(!existing){
-  await actor.createEmbeddedDocuments('Item',[{type:'feat',name:'TFRS Universal Force Statistic',system:{category:'bonus',slug:STAT_KEY,traits:{value:[]},rules},flags:{[ID]:{runtimeKey:STAT_KEY}}}]);
+  await actor.createEmbeddedDocuments('Item',[{type:'feat',name:FORCE_STAT_NAME,system:{category:'bonus',slug:STAT_KEY,traits:{value:[]},rules},flags:{[ID]:{runtimeKey:STAT_KEY}}}]);
   return {changed:true,reason:'Created managed Force statistic'};
  }
- if(JSON.stringify(existing.system.rules)!==JSON.stringify(rules)){
-  await existing.update({'system.rules':rules});
+ const patch={};
+ if(JSON.stringify(existing.system.rules)!==JSON.stringify(rules))patch['system.rules']=rules;
+ // RC63: rename a managed statistic created before RC63 under the old campaign prefix.
+ if(LEGACY_NAME.test(existing.name??''))patch.name=FORCE_STAT_NAME;
+ if(Object.keys(patch).length){
+  await existing.update(patch);
   return {changed:true,reason:'Updated managed Force statistic'};
  }
  return {changed:false,reason:'Force statistic already configured'};

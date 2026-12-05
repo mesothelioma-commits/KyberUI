@@ -1,4 +1,4 @@
-// TFRS approved Force definitions, 2026-10-14 rule reconciliation.
+// KyberUI approved Force definitions, 2026-10-14 rule reconciliation.
 // Pure module: no world writes or Foundry globals on import.
 export const FORCE_CATALOG = Object.freeze([
   ['force-telekinesis','Force Telekinesis','Telekinetic Hand',0,1,'starting'],
