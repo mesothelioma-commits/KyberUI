@@ -221,7 +221,10 @@ section.main.kyber-sw-description > .editor {display:none;}
 section.main > .kyber-native-toggle {margin:.5rem 0;}
 section.main > .kyber-native-toggle > summary {cursor:pointer;opacity:.8;}
 section.main > .kyber-native-toggle:not([open]) ~ .editor {display:none;}
-.tfrs-kyber-panel .kyber-description-editor {display:block;width:100%;min-height:10rem;box-sizing:border-box;}
+/* RC65: Foundry 14 positions the typing area absolutely inside a flex column, so the rich-text
+   editor keeps its native flex layout and needs a real height; display:block collapsed it to 0 px. */
+.tfrs-kyber-panel prose-mirror.kyber-description-editor {width:100%;height:16rem;box-sizing:border-box;}
+.tfrs-kyber-panel textarea.kyber-description-editor {display:block;width:100%;min-height:10rem;box-sizing:border-box;}
 
 /* RC57: item renames on the Names tab. */
 .tfrs-kyber-panel .kyber-rename-list {display:grid;gap:4px;margin:.4rem 0;}

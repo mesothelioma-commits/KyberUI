@@ -331,6 +331,13 @@ export function projectNames(app,root,catalog,state) {
     apply('.window-title, .item-title:not(input), .item-name:not(input)',ancestry);
     apply('.item-summary .description, .editor-content:not([contenteditable])',referenceNames);
     apply('.form-group-trait .abc-traits-list .tag-legacy',language);
+    // RC66: the GM's custom icon on the ancestry's own sheet header too (GM report:
+    // it showed only in the ancestry picker). Display only: item.img is unchanged,
+    // so PF2e's image editor still opens on the saved image.
+    const slug = item.slug ?? item.system?.slug;
+    const icons = ancestryIcons(state);
+    const custom = state.mode !== 'pathfinder' && slug && Object.hasOwn(icons,slug) ? icons[slug] : '';
+    for (const img of root.querySelectorAll('.sheet-header img[data-edit="img"]')) projectIcon(img, custom);
   }
   if (/CompendiumBrowser/.test(app?.constructor?.name ?? '')) {
     for (const group of root.querySelectorAll('fieldset')) {
@@ -605,7 +612,7 @@ export class NamesEditor {
         <input type="text" data-name-group="icons" data-slug="${esc(row.slug)}" value="${esc(path)}" placeholder="PF2e icon" aria-label="${esc(row.name)} icon">
         <button type="button" data-action="pick-icon" data-slug="${esc(row.slug)}">Choose or upload</button>
         <button type="button" data-action="clear-icon" data-slug="${esc(row.slug)}">Use PF2e icon</button></div>
-        <p class="hint">Shown in PF2e's ancestry picker in Star Wars and Both modes. Use Upload inside the file browser to add your own image.</p>`;
+        <p class="hint">Shown in PF2e's ancestry picker and on the ancestry's sheet in Star Wars and Both modes. Use Upload inside the file browser to add your own image.</p>`;
     };
     // RC56: the GM's Star Wars description. Foundry's own rich-text editor when available.
     const descriptionRow = row => {

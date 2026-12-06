@@ -1,6 +1,8 @@
 # KyberUI GM guide
 
-KyberUI adds Star Wars–style Force powers, Kyber weapons and lightsaber lighting to Pathfinder 2e in Foundry VTT 14. It uses native PF2e items, rules and rolls; KyberUI only adds managed items, display names and controls around them. Current as of RC58.
+KyberUI adds Star Wars–style Force powers, Kyber weapons and lightsaber lighting to Pathfinder 2e in Foundry VTT 14. It uses native PF2e items, rules and rolls; KyberUI only adds managed items, display names and controls around them. Written for KyberUI 0.4.0-rc.66.
+
+**More detail:** [Force Points and Force Powers](FORCE-POWERS.md) · [Kyber weapons and combat](KYBER-WEAPONS.md) · [Handwraps conduit](HANDWRAPS-CONDUIT.md) · [Blade lighting](BLADE-LIGHTING.md) · [Troubleshooting and permissions](TROUBLESHOOTING.md) · [Settings and stored data](SETTINGS-AND-DATA.md)
 
 Open it from **Game Settings → KyberUI** or the **KyberUI** button in the Settings sidebar. The window has a character picker and these tabs:
 
@@ -43,7 +45,7 @@ Change a character's Force casting attribute lower on the Force tab (**Save attr
 ## 3. Force setup tab
 
 - **Force Point progression**: maximum FP at each character level.
-- **Force Power slots**: for each Force Power, the PF2e spell or feat that backs it (**Choose**), its type and its FP cost. A feat keeps its own PF2e rules. Feats that need a per-character choice are skipped and listed.
+- **Force Power slots**: for each Force Power, the PF2e spell or feat that backs it (**Choose**), its type and its FP cost. (In this version casting a slot's power still charges 1 FP for ranked powers and 0 for cantrips; see [Force Points and Force Powers](FORCE-POWERS.md).) A feat keeps its own PF2e rules. Feats that need a per-character choice are skipped and listed.
 - **Update enabled characters**: after changing the progression or slots, **Review enabled characters** shows what each would gain, keep or lose. **Apply** writes exactly that preview, and **Download last results** saves a report.
 
 ## 4. Attunement: buying Force Powers with AP
@@ -72,7 +74,7 @@ Attunement Points (AP) let players buy extra Force Powers from a catalog you bui
 
 - **World display**: Pathfinder (PF2e names), Star Wars (your names) or Both ("Religion/Force Traditions").
 - **Ancestry and languages**: pick a PF2e ancestry, then type its Star Wars name. Below it:
-  - **Icon**: **Choose or upload** opens Foundry's file browser, which has an Upload button. **Use PF2e icon** clears it. Icons show in PF2e's ancestry picker (opened from the character sheet) in Star Wars and Both modes. The picker's search finds an ancestry by either its Star Wars or its PF2e name.
+  - **Icon**: **Choose or upload** opens Foundry's file browser, which has an Upload button. **Use PF2e icon** clears it. Icons show in PF2e's ancestry picker (opened from the character sheet) and on the ancestry's own sheet, in Star Wars and Both modes. Only the displayed image changes; the ancestry's saved image stays the PF2e one. The picker's search finds an ancestry by either its Star Wars or its PF2e name.
   - **Star Wars description**: shown on the ancestry's sheet in Star Wars and Both modes. Both keeps the Pathfinder description behind a "Pathfinder description" toggle. Scripts and unsafe links are removed when saved.
   - **Starting languages**, **Additional language choices** and **Other language**: a language name applies everywhere that language appears.
 - **Skill names**: the default Force skills, plus any other skill. Rolls always use the original PF2e skill.
@@ -105,10 +107,13 @@ The display mode still applies: Both shows "Fetchling/Zabrak", Star Wars shows "
 
 ## 8. Weapons and lighting
 
-- **Manage Blade Lighting**: light distances, colors, tracking and cleanup for ignited blades. It opens on the selected token.
+Full details: [Kyber weapons and combat](KYBER-WEAPONS.md), [Blade lighting](BLADE-LIGHTING.md) and, for Monks, [Handwraps conduit](HANDWRAPS-CONDUIT.md).
+
+- **Manage Blade Lighting**: light distances (default bright 5 ft, dim 15 ft, saturation 80%), per-weapon overrides, tracking and cleanup for ignited blades. It opens on the selected token.
 - **Kyber Actions**: ignite or extinguish blades or Refocus for a placed token. Players have it too.
-- **Kyber Weapon Workshop**: create, convert and assign PF2e-based Kyber weapons, with a preview before every change.
-- **Add starter Kyber weapons to World Items**: creates the starter lightsabers if they're missing.
+- **Kyber Weapon Workshop**: create, convert and assign PF2e-based Kyber weapons, choose property runes and undo the last edit, with a preview before every change.
+- **Add starter Kyber weapons to World Items**: creates the seven starter weapons (six lightsabers and the Kyber Carbine) if they're missing.
+- **Handwraps conduit**: set up on the Handwraps' own item sheet with its **Kyber** header button. Only PF2e's Handwraps of Mighty Blows qualify, and only the Powerful Fist Fist and Tiger Claw (in Tiger Stance) get its Force damage.
 
 When the Party gathers on the map, KyberUI extinguishes the members' blades first. Released members can ignite again.
 

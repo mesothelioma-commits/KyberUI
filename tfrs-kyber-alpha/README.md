@@ -44,7 +44,20 @@ Internal module ID `tfrs-kyber-alpha`. Requires Foundry 14 and PF2e 8.6.0 or lat
 
 Open **Game Settings → KyberUI** or the **KyberUI** button in the Settings sidebar. On the **Force** tab, the GM clicks **Enable Force and Kyber Options** for each character that should use KyberUI.
 
-The full GM guide, player guide and settings reference are in `docs/` (`docs/user/GM-GUIDE.md`, `docs/user/PLAYER-GUIDE.md`, `docs/user/SETTINGS-AND-DATA.md`).
+## Documentation
+
+| Guide | Covers |
+|---|---|
+| [Installing, updating and uninstalling](https://github.com/mesothelioma-commits/KyberUI/blob/main/docs/user/INSTALL.md) | manifest URL, upgrades and a clean removal |
+| [GM guide](https://github.com/mesothelioma-commits/KyberUI/blob/main/docs/user/GM-GUIDE.md) | every tab of the KyberUI window, step by step |
+| [Player guide](https://github.com/mesothelioma-commits/KyberUI/blob/main/docs/user/PLAYER-GUIDE.md) | what players see and can do |
+| [Force Points and Force Powers](https://github.com/mesothelioma-commits/KyberUI/blob/main/docs/user/FORCE-POWERS.md) | FP, the power list, casting, heightening, Refocus and the Force DC |
+| [Kyber weapons and combat](https://github.com/mesothelioma-commits/KyberUI/blob/main/docs/user/KYBER-WEAPONS.md) | Kyber proficiency, Resonance damage, attack adjustments, starter weapons and the Workshop |
+| [Handwraps conduit](https://github.com/mesothelioma-commits/KyberUI/blob/main/docs/user/HANDWRAPS-CONDUIT.md) | the special rules for Monks with Powerful Fist and Tiger Claw |
+| [Blade lighting](https://github.com/mesothelioma-commits/KyberUI/blob/main/docs/user/BLADE-LIGHTING.md) | igniting, colors, light distances, tracking, the Party and cleanup |
+| [Troubleshooting and permissions](https://github.com/mesothelioma-commits/KyberUI/blob/main/docs/user/TROUBLESHOOTING.md) | fixes, who can do what, and known limits |
+| [Settings and stored data](https://github.com/mesothelioma-commits/KyberUI/blob/main/docs/user/SETTINGS-AND-DATA.md) | everything KyberUI saves, and rolling back |
+| [Customizing KyberUI with an AI assistant](https://github.com/mesothelioma-commits/KyberUI/blob/main/docs/user/CUSTOMIZING-WITH-AI.md) | changing KyberUI yourself |
 
 ## Changing KyberUI with AI
 

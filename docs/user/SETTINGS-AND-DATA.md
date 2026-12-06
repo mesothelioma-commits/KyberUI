@@ -1,6 +1,6 @@
 # KyberUI settings and stored data
 
-Everything KyberUI saves, who can change it, and what happens if you roll back to an older KyberUI. Internal module ID: `tfrs-kyber-alpha` (all keys below live under it). Current as of RC58.
+Everything KyberUI saves, who can change it, and what happens if you roll back to an older KyberUI. Internal module ID: `tfrs-kyber-alpha` (all keys below live under it). Written for KyberUI 0.4.0-rc.66.
 
 ## World settings (GM only; every client can read them)
 
@@ -17,11 +17,6 @@ Everything KyberUI saves, who can change it, and what happens if you roll back t
 | `bladeLightingDefaults` | Object | Manage Blade Lighting | Default blade light distances and colors (feet). |
 | `bladeLightingQaAutomation` | Boolean | Manage Blade Lighting | Whether blade lights follow token movement. |
 | `conduitBindings` | Object | Handwraps conduit tools | GM-confirmed Handwraps conduit bindings. |
-
-## Per-user setting
-
-| Key | Holds |
-|---|---|
 
 ## Character (actor) flags
 
